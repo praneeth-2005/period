@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cramp Fight ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#ffe0ec, #fff6fa);
+        text-align: center;
+    }
+
+    h1 {
+        color: #8b0038;
+        margin-top: 15px;
+    }
+
+    #arena {
+        margin: 20px auto;
+        width: 320px;
+        height: 200px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .fighter {
+        width: 80px;
+        height: 80px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .player {
+        background: #ffb6c1;
+    }
+
+    .cramp {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .barBox {
+        width: 80%;
+        height: 18px;
+        background: #ffd1e6;
+        border-radius: 10px;
+        margin: 10px auto;
+        overflow: hidden;
+    }
+
+    .bar {
+        height: 100%;
+        width: 100%;
+        background: #c2185b;
+        transition: width 0.4s ease;
+    }
+
+    button {
+        margin: 8px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 15px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #b00047;
+        color: white;
+    }
+
+    button:hover {
+        background: #8b0038;
+    }
+
+    #endScreen {
+        display: none;
+        padding: 30px;
+    }
+
+    #endScreen p {
+        font-size: 18px;
+        color: #4a0020;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🌷 Fight the Cramps 🌷</h1>
+
+<p>Slow taps… gentle strength… you’re safe ❤️</p>
+
+<div class="barBox">
+    <div id="crampBar" class="bar"></div>
+</div>
+
+<div id="arena">
+    <div class="fighter player">You 💗</div>
+    <div class="fighter cramp">Cramp 😣</div>
+</div>
+
+<button onclick="attack()">💥 Attack</button>
+<button onclick="heal()">🤍 Comfort</button>
+
+<div id="endScreen">
+    <h2>You Won 💖</h2>
+    <p>I’m sorry you have to go through this pain.</p>
+    <p>You are stronger than you think.</p>
+    <p>Rest now… breathe slowly…i am next to you kedii</p>
+    <p><b>Always here for everything, kediyarehh ❤️</b></p>
+</div>
+
+<script>
+    let crampPain = 100;
+    const crampBar = document.getElementById("crampBar");
+    const endScreen = document.getElementById("endScreen");
+
+    function attack() {
+        crampPain -= 15;
+        updateBar();
+    }
+
+    function heal() {
+        crampPain -= 8;
+        updateBar();
+    }
+
+    function updateBar() {
+        if (crampPain < 0) crampPain = 0;
+        crampBar.style.width = crampPain + "%";
+
+        if (crampPain === 0) {
+            endGame();
+        }
+    }
+
+    function endGame() {
+        document.querySelectorAll("button").forEach(b => b.disabled = true);
+        endScreen.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
